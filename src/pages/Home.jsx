@@ -39,7 +39,7 @@ function Home() {
         <div className="row m-5 p-5">
           {currentProducts.length > 0 ? (
             currentProducts.map((pro) => (
-              <div className="col-lg-3 mb-4" key={pro.id}>
+              <div className="col-lg-4 mb-4" key={pro.id}>
                 <Card className="mt-2" style={{ width: "18rem", borderRadius: "10px", textAlign: "center", }}   >
                   <Card.Img variant="top" src={pro.thumbnail} style={{ height: "220px", objectFit: "cover" }} />
                   <Card.Body>
