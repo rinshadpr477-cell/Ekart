@@ -28,7 +28,7 @@ function Header() {
           </span>
         </Navbar.Brand>
 
-        {/*  SEARCH */}
+       
         <input type="text" placeholder="Search by product name" className="form-control w-50" style={{ borderRadius: '10px' }} onChange={(e) => dispatch(searchProduct(e.target.value))} />
 
         <div className="d-flex align-items-center" style={{ gap: "20px" }}>
@@ -41,7 +41,7 @@ function Header() {
             
 
           </Link>
-
+ 
           <Link to="/cart">
             <FaCartShopping size={24} style={{ cursor: "pointer" }} />
             <Badge bg="secondary">{cart?.length}</Badge>
