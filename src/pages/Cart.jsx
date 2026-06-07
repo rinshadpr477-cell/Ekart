@@ -12,7 +12,6 @@ function Cart() {
 
 
   const handleDecrement = (id) => {
-
     const existingProduct = cart.find(pro => pro.id == id)
     if (existingProduct) {
       if (existingProduct.quantity > 1) {
@@ -28,10 +27,6 @@ function Cart() {
     alert("Your Order Placed Succesfully.... Thankyou for shoppping with us")
     dispatch(emptyCart())
   }
-
-
-
-
 
   return (
     <>
@@ -68,23 +63,13 @@ function Cart() {
                       </td>
                       <td>
                         <button className="btn" onClick={() => dispatch(handleDecrement(pro?.id))}>-</button>
-                        <input type="text" value={pro?.quantity}
-                          readOnly
-                          style={{
-                            width: "40px",
-                            borderRadius: "5px",
-                            border: "none",
-                            textAlign: "center",
-                          }}
-                        />
+                        <input type="text" value={pro?.quantity} readOnly style={{ width: "40px", borderRadius: "5px", border: "none", textAlign: "center", }} />
                         <button className="btn" onClick={() => dispatch(incrementQuantity(pro?.id))}>+</button>
                       </td>
                       <td>{pro?.totalPrice}</td>
                       <td>
-                        <MdDelete  onClick={() => dispatch(removeCartItem(pro?.id))}
+                        <MdDelete onClick={() => dispatch(removeCartItem(pro?.id))}
                           style={{ width: "20px", height: "20px", color: "red", cursor: "pointer", }} />
-
-
                       </td>
                     </tr>
                   ))}
@@ -98,10 +83,7 @@ function Cart() {
               <Link to="/">
                 <button
                   className="btn btn-primary"
-                  style={{ borderRadius: "10px" }}
-                >
-                  Shop More
-                </button>
+                  style={{ borderRadius: "10px" }} >  Shop More</button>
               </Link>
             </>
           ) : (
@@ -109,23 +91,10 @@ function Cart() {
           )}
         </div>
 
-        <div
-          className="col-lg-4 d-flex justify-content-center align-items-center flex-column"
-          style={{ paddingTop: "50px" }}
-        >
+        <div className="col-lg-4 d-flex justify-content-center align-items-center flex-column" style={{ paddingTop: "50px" }} >
           <h4>Total Items :{cart?.length} </h4>
           <h3>Total Amount :{Math.ceil(cart.reduce((sum, pro) => sum + pro.totalPrice, 0))} </h3>
-          <button
-            className="btn"
-            style={{
-              padding: "10px 20px",
-              background: "black",
-              borderRadius: "10px",
-              color: "white",
-            }} onClick={handleCheckout}
-          >
-            Check Out
-          </button>
+          <button className="btn" style={{ padding: "10px 20px", background: "black", borderRadius: "10px", color: "white", }} onClick={handleCheckout}  > Check Out</button>
         </div>
       </div>
     </>

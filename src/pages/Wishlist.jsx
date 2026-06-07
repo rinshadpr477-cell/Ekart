@@ -16,13 +16,10 @@ function WishList() {
     const existingProduct = cart.find(
       (pro) => pro.id === singleProduct.id
     );
-
     dispatch(addToCart(singleProduct));
-
     if (existingProduct) {
       alert("Product quantity incremented");
     }
-
     dispatch(removeWishlist(singleProduct.id));
   };
 
@@ -34,22 +31,8 @@ function WishList() {
         {wishlist.length > 0 ? (
           wishlist.map((pro) => (
             <Col key={pro.id} xs={12} sm={6} md={4} lg={3}>
-              <Card
-                className="h-100 shadow-sm"
-                style={{
-                  borderRadius: "12px",
-                  textAlign: "center",
-                }}
-              >
-                <Card.Img
-                  variant="top"
-                  src={pro.thumbnail}
-                  style={{
-                    height: "200px",
-                    objectFit: "cover",
-                  }}
-                />
-
+              <Card className="h-100 shadow-sm" style={{ borderRadius: "12px", textAlign: "center", }}  >
+                <Card.Img variant="top" src={pro.thumbnail} style={{ height: "200px", objectFit: "cover", }} />
                 <Card.Body>
                   <Card.Title>
                     {pro.title.length > 15
@@ -58,21 +41,13 @@ function WishList() {
                   </Card.Title>
 
                   <div className="d-flex justify-content-center gap-3 mt-3">
-                    {/* REMOVE */}
-                    <Button
-                      variant="light"
-                      onClick={() =>
-                        dispatch(removeWishlist(pro.id))
-                      }
-                    >
+
+                    <Button variant="light" onClick={() => dispatch(removeWishlist(pro.id))} >
                       <FaHeartCircleXmark color="red" />
                     </Button>
 
-                    {/* ADD TO CART */}
-                    <Button
-                      variant="success"
-                      onClick={() => handleaddtocart(pro)}
-                    >
+
+                    <Button variant="success" onClick={() => handleaddtocart(pro)} >
                       <FaCartPlus />
                     </Button>
                   </div>
